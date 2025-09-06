@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر المنتجات عبر الإنترنت</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-purple-600">متجري</div>
+            <nav class="hidden md:flex space-x-6 rtl:space-x-reverse">
+                <a href="#home" class="text-gray-700 hover:text-purple-600">الرئيسية</a>
+                <a href="#products" class="text-gray-700 hover:text-purple-600">المنتجات</a>
+                <a href="#about" class="text-gray-700 hover:text-purple-600">حولنا</a>
+                <a href="#contact" class="text-gray-700 hover:text-purple-600">اتصل بنا</a>
+            </nav>
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-gray-700 hover:text-purple-600">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-md">
+            <nav class="p-4">
+                <a href="#home" class="block text-gray-700 py-2">الرئيسية</a>
+                <a href="#products" class="block text-gray-700 py-2">المنتجات</a>
+                <a href="#about" class="block text-gray-700 py-2">حولنا</a>
+                <a href="#contact" class="block text-gray-700 py-2">اتصل بنا</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">مرحباً بكم في متجرنا</h1>
+            <p class="text-lg md:text-xl mb-8">اكتشف مجموعة متنوعة من المنتجات عالية الجودة بسعر لا يُقاوم</p>
+            <a href="#products" class="bg-white text-purple-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-200">تسوق الآن</a>
+            <div class="mt-8">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ae70e3f2-5fab-4291-880f-b991a6834b76.png" alt="صورة لمتجر افتراضي يعرض منتجات متنوعة مثل إلكترونيات وملابس وأغراض منزلية في مخزن حديث مع إضاءة جيدة" class="w-full max-w-md mx-auto rounded-lg shadow-lg" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">منتجاتنا المميزة</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/40a2c56d-ee3c-4619-a484-64bc4f6dbb05.png" alt="صورة لجهاز كمبيوتر محمول حديث مع شاشة كبيرة وتصميم أنيق في لون فضي" class="w-full h-48 object-cover rounded-lg mb-4" />
+                    <h3 class="text-xl font-semibold mb-2">لابتوب عالي الأداء</h3>
+                    <p class="text-gray-600 mb-4">لابتوب قوي للأعمال والألعاب</p>
+                    <p class="text-2xl font-bold text-purple-600 mb-4">৳ 1500</p>
+                    <button onclick="addToCart('لابتوب عالي الأداء', 1500)" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">أضف للسلة</button>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/67af0e09-f46c-4ff9-94c3-0aa1cca4b76f.png" alt="صورة لهاتف ذكي مع شاشة كبيرة وتصميم حديث في لون أسود لامع" class="w-full h-48 object-cover rounded-lg mb-4" />
+                    <h3 class="text-xl font-semibold mb-2">هاتف ذكي</h3>
+                    <p class="text-gray-600 mb-4">هاتف ذكي سريع وموثوق</p>
+                    <p class="text-2xl font-bold text-purple-600 mb-4">৳ 800</p>
+                    <button onclick="addToCart('هاتف ذكي', 800)" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">أضف للسلة</button>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/815746b2-fd02-4ac0-bb28-635c1aaa90e7.png" alt="صورة لسماعات أذن لاسلكية في علبة شحن مع كابل USB في تصميم أبيض" class="w-full h-48 object-cover rounded-lg mb-4" />
+                    <h3 class="text-xl font-semibold mb-2">سماعات بلوتوث</h3>
+                    <p class="text-gray-600 mb-4">سماعات عالية الجودة للموسيقى</p>
+                    <p class="text-2xl font-bold text-purple-600 mb-4">৳ 200</p>
+                    <button onclick="addToCart('سماعات بلوتوث', 200)" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">أضف للسلة</button>
+                </div>
+            </div>
+            <div id="cart-notification" class="fixed bottom-4 left-4 bg-green-500 text-white px-4 py-2 rounded hidden">تمت إضافة المنتج للسلة!</div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">حول متجرنا</h2>
+            <p class="text-lg md:text-xl mb-8">نحن نقدم أفضل المنتجات مع خدمة عملاء متميزة وشحن سريع إلى جميع أنحاء العالم.</p>
+            <div>
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bf67a588-d583-41ec-9ced-1ca958b61958.png" alt="صورة لفريق عمل سعيد يعمل في مكتب حديث مع أجهزة كمبيوتر ولوحات عمل" class="w-full max-w-md mx-auto rounded-lg shadow-lg" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">اتصل بنا</h2>
+            <p class="text-lg mb-8">لديك أسئلة؟ نحن هنا للمساعدة.</p>
+            <form class="max-w-md mx-auto">
+                <input type="email" placeholder="البريد الإلكتروني" class="w-full mb-4 p-3 border rounded" required>
+                <textarea placeholder="رسالتك" class="w-full mb-4 p-3 border rounded h-24" required></textarea>
+                <button type="submit" class="bg-purple-600 text-white px-6 py-3 rounded hover:bg-purple-700">إرسال</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>© 2023 متجري. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Simple cart simulation
+        function addToCart(product, price) {
+            alert('تمت إضافة ' + product + ' بسعر ' + price + ' للسلة!');
+            document.getElementById('cart-notification').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('cart-notification').classList.add('hidden');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
+</content>
+</create_file>
